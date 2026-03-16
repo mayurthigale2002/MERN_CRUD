@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Instagram Sign Up</title>
+
+<style>
+body{
+    background:#fafafa;
+    font-family:Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.box{
+    width:330px;
+    background:white;
+    border:1px solid #dbdbdb;
+    padding:35px;
+    text-align:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:7px 0;
+    border:1px solid #dbdbdb;
+    border-radius:4px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    background:#0095f6;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-weight:bold;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<div class="logo">Instagram</div>
+
+<form action="/updateform/<%- data._id %>" method="POST">
+
+<input type="text" id="userName" value="<%-data.userName%>" name="userName" placeholder="Username">
+
+<input type="email" id="userEmail" value="<%-data.userEmail%>" name="userEmail" placeholder="Email Address" >
+
+<input type="number" id="userPhone" value="<%-data.userPhone%>" name="userPhone" placeholder="User Phone" >
+
+<input type="password" id="password" value="<%- data.password %>" name="password" placeholder="Password" >
+
+<input type="text" id="userProfile" value="<%-data.userProfile%>" name="userProfile" placeholder="User Profile Name" >
+
+<button type="submit">Update User</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

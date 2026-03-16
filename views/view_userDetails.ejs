@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>User Table</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f5f5f5;
+    padding:40px;
+}
+
+table{
+    width:70%;
+    border-collapse:collapse;
+    margin:auto;
+    background:white;
+}
+
+th, td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+th{
+    background:#0095f6;
+    color:white;
+}
+
+tr:hover{
+    background:#f1f1f1;
+}
+
+.action-btn{
+    text-decoration:none;
+    font-size:18px;
+    margin:0 5px;
+}
+
+.edit{
+    color:green;
+}
+
+.delete{
+    color:red;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h5 style="text-align:center;"><a href="/"><button style="background-color: rgb(0, 191, 255); height: 35px; width: 70px;">Register User</button></a></h5>
+
+<h2 style="text-align:center;">User List</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>User Name</th>
+<th>User Email</th>
+<th>Password</th>
+<th>Phone</th>
+<th>Profile Name</th>
+<th>Action</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+<% data.map((val,index)=>{ %>
+    <tr>
+        <td><%-val.userName%></td>
+        <td><%-val.userEmail%></td>
+        <td><%-val.password%></td>
+        <td><%-val.userPhone%></td>
+        <td><%-val.userProfile%></td>
+        <td><a onclick="return window.confirm('Are you sure ?')" href="/delete/<%-val._id %>"><i class="fa fa-trash" style="font-weight: bold;color:red"></i></a></td>
+        <td><a href="/edit/<%-val._id %>"><i class="fa fa-edit" style="font-weight: bold;color:green"></i></a></td>
+    </tr>
+    </tr>
+<%  }) %>
+
+</tbody>
+
+</table>
+
+</body>
+</html>
